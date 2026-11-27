@@ -1,0 +1,19 @@
+{
+  "run": "20261127T053009435205Z",
+  "source": "Snowflake GOLD",
+  "rows": 12062,
+  "columns": 280,
+  "matches_existing_obt": true,
+  "candidate": {
+    "rows": 12062,
+    "unique_ids": 12062,
+    "hash": 4138267215546828772,
+    "all_columns_equal_to_gold_join": true
+  },
+  "reference": {
+    "rows": 12062,
+    "unique_ids": 12062,
+    "hash": 4138267215546828772,
+    "all_columns_equal_to_gold_join": true
+  }
+}
