@@ -207,3 +207,39 @@ fuera del rango observado en entrenamiento, PSI y Kolmogorov–Smirnov.
 Kestra aplica las alertas operativas sobre la distancia mínima y el RMSE.
 Los CSV conservan los errores del procesamiento por fila. La separación
 entre respuestas HTTP 4xx y 5xx por lote queda pendiente.
+
+## Pruebas y publicación de la API
+
+GitHub Actions construye la imagen y ejecuta las pruebas en cada push y pull
+request. Las pruebas cubren la respuesta HTTP, el rechazo de entradas inválidas,
+el respaldo y la priorización por lotes. Para aislar el contrato HTTP se
+simulan RCSB, la extracción estructural y la escritura en Snowflake.
+
+La prueba de regresión carga el SVR v1 guardado en formato MLflow y reproduce
+el RMSE histórico de 1,5846640384508475 sobre las 777 filas de prueba del PSet 3.
+La muestra fija contiene los predictores y el pKd. La tolerancia absoluta de
+0,000001 admite diferencias de redondeo entre entornos. La revisión de esta
+prueba es independiente de los cambios del alias champion.
+
+Desde la raíz del repositorio, se puede repetir el mismo chequeo local:
+
+```sh
+docker build -f api/Dockerfile -t protein-affinity-api:ci .
+docker run --rm -e PYTHONDONTWRITEBYTECODE=1 \
+  --mount "type=bind,source=$PWD/tests,target=/workspace/tests,readonly" \
+  protein-affinity-api:ci sh -ec \
+  'python -m pip install -r tests/requirements-ci.txt && python -m pytest -p no:cacheprovider -q tests/test_api.py'
+```
+
+Después de una ejecución exitosa de CI para un push a `main`, el flujo de
+publicación sube la imagen de la API a GHCR con el SHA completo del commit.
+Con el entorno de la API ya configurado para acceder a MLflow y Snowflake,
+se puede descargar y arrancar esa versión con Compose:
+
+```sh
+export PPA_API_IMAGE=ghcr.io/propietario/repositorio/api:sha-del-commit
+docker compose pull api
+docker compose up -d --no-build api
+```
+
+Para descargas anónimas, el paquete de GHCR debe tener visibilidad pública.

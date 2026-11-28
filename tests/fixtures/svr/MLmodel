@@ -1,0 +1,178 @@
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.14
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.5.2
+mlflow_version: 2.17.2
+model_size_bytes: 3618665
+model_uuid: b21cfb8ee9894f6cb0efe26f681ad81e
+signature:
+  inputs: '[{"type": "double", "name": "N_LIGAND", "required": true}, {"type": "double",
+    "name": "N_RECEPTOR", "required": true}, {"type": "double", "name": "MIN_DISTANCE_ANGSTROM",
+    "required": true}, {"type": "double", "name": "Q1_LIGAND_ANGSTROM", "required":
+    true}, {"type": "double", "name": "Q1_RECEPTOR_ANGSTROM", "required": true}, {"type":
+    "double", "name": "N_SELECTED_Q1_LIGAND", "required": true}, {"type": "double",
+    "name": "N_SELECTED_Q1_RECEPTOR", "required": true}, {"type": "double", "name":
+    "SELECTED_PAIRS_LT10", "required": true}, {"type": "double", "name": "SELECTED_PAIR_COUNT",
+    "required": true}, {"type": "double", "name": "LIGAND_N_SELECTED", "required":
+    true}, {"type": "double", "name": "LIGAND_CHEM_N_SELECTED", "required": true},
+    {"type": "double", "name": "LIGAND_CHEM_N_SUPPORTED", "required": true}, {"type":
+    "double", "name": "LIGAND_CHEM_MEAN_KD_HYDROPATHY", "required": true}, {"type":
+    "double", "name": "LIGAND_CHEM_AA_ENTROPY_BITS", "required": true}, {"type": "double",
+    "name": "LIGAND_CHEM_N_AA_A", "required": true}, {"type": "double", "name": "LIGAND_CHEM_N_AA_C",
+    "required": true}, {"type": "double", "name": "LIGAND_CHEM_N_AA_D", "required":
+    true}, {"type": "double", "name": "LIGAND_CHEM_N_AA_E", "required": true}, {"type":
+    "double", "name": "LIGAND_CHEM_N_AA_F", "required": true}, {"type": "double",
+    "name": "LIGAND_CHEM_N_AA_G", "required": true}, {"type": "double", "name": "LIGAND_CHEM_N_AA_H",
+    "required": true}, {"type": "double", "name": "LIGAND_CHEM_N_AA_I", "required":
+    true}, {"type": "double", "name": "LIGAND_CHEM_N_AA_K", "required": true}, {"type":
+    "double", "name": "LIGAND_CHEM_N_AA_L", "required": true}, {"type": "double",
+    "name": "LIGAND_CHEM_N_AA_M", "required": true}, {"type": "double", "name": "LIGAND_CHEM_N_AA_N",
+    "required": true}, {"type": "double", "name": "LIGAND_CHEM_N_AA_P", "required":
+    true}, {"type": "double", "name": "LIGAND_CHEM_N_AA_Q", "required": true}, {"type":
+    "double", "name": "LIGAND_CHEM_N_AA_R", "required": true}, {"type": "double",
+    "name": "LIGAND_CHEM_N_AA_S", "required": true}, {"type": "double", "name": "LIGAND_CHEM_N_AA_T",
+    "required": true}, {"type": "double", "name": "LIGAND_CHEM_N_AA_V", "required":
+    true}, {"type": "double", "name": "LIGAND_CHEM_N_AA_W", "required": true}, {"type":
+    "double", "name": "LIGAND_CHEM_N_AA_Y", "required": true}, {"type": "double",
+    "name": "LIGAND_CHEM_N_NONPOLAR", "required": true}, {"type": "double", "name":
+    "LIGAND_CHEM_N_POLAR_UNCHARGED", "required": true}, {"type": "double", "name":
+    "LIGAND_CHEM_N_ACIDIC", "required": true}, {"type": "double", "name": "LIGAND_CHEM_N_BASIC",
+    "required": true}, {"type": "double", "name": "LIGAND_CHEM_N_AROMATIC_RING", "required":
+    true}, {"type": "double", "name": "LIGAND_CHEM_N_SULFUR_CONTAINING", "required":
+    true}, {"type": "double", "name": "LIGAND_CHEM_N_ALIPHATIC_AVIL", "required":
+    true}, {"type": "double", "name": "LIGAND_CHEM_FRACTION_AA_A", "required": true},
+    {"type": "double", "name": "LIGAND_CHEM_FRACTION_AA_C", "required": true}, {"type":
+    "double", "name": "LIGAND_CHEM_FRACTION_AA_D", "required": true}, {"type": "double",
+    "name": "LIGAND_CHEM_FRACTION_AA_E", "required": true}, {"type": "double", "name":
+    "LIGAND_CHEM_FRACTION_AA_F", "required": true}, {"type": "double", "name": "LIGAND_CHEM_FRACTION_AA_G",
+    "required": true}, {"type": "double", "name": "LIGAND_CHEM_FRACTION_AA_H", "required":
+    true}, {"type": "double", "name": "LIGAND_CHEM_FRACTION_AA_I", "required": true},
+    {"type": "double", "name": "LIGAND_CHEM_FRACTION_AA_K", "required": true}, {"type":
+    "double", "name": "LIGAND_CHEM_FRACTION_AA_L", "required": true}, {"type": "double",
+    "name": "LIGAND_CHEM_FRACTION_AA_M", "required": true}, {"type": "double", "name":
+    "LIGAND_CHEM_FRACTION_AA_N", "required": true}, {"type": "double", "name": "LIGAND_CHEM_FRACTION_AA_P",
+    "required": true}, {"type": "double", "name": "LIGAND_CHEM_FRACTION_AA_Q", "required":
+    true}, {"type": "double", "name": "LIGAND_CHEM_FRACTION_AA_R", "required": true},
+    {"type": "double", "name": "LIGAND_CHEM_FRACTION_AA_S", "required": true}, {"type":
+    "double", "name": "LIGAND_CHEM_FRACTION_AA_T", "required": true}, {"type": "double",
+    "name": "LIGAND_CHEM_FRACTION_AA_V", "required": true}, {"type": "double", "name":
+    "LIGAND_CHEM_FRACTION_AA_W", "required": true}, {"type": "double", "name": "LIGAND_CHEM_FRACTION_AA_Y",
+    "required": true}, {"type": "double", "name": "LIGAND_CHEM_FRACTION_NONPOLAR",
+    "required": true}, {"type": "double", "name": "LIGAND_CHEM_FRACTION_POLAR_UNCHARGED",
+    "required": true}, {"type": "double", "name": "LIGAND_CHEM_FRACTION_ACIDIC", "required":
+    true}, {"type": "double", "name": "LIGAND_CHEM_FRACTION_BASIC", "required": true},
+    {"type": "double", "name": "LIGAND_CHEM_FRACTION_AROMATIC_RING", "required": true},
+    {"type": "double", "name": "LIGAND_CHEM_FRACTION_SULFUR_CONTAINING", "required":
+    true}, {"type": "double", "name": "LIGAND_CHEM_FRACTION_ALIPHATIC_AVIL", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_PHI_MEAN_SIN", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_PHI_MEAN_COS", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_PHI_RESULTANT_LENGTH", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_PSI_MEAN_SIN", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_PSI_MEAN_COS", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_PSI_RESULTANT_LENGTH", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_OMEGA_MEAN_SIN", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_OMEGA_MEAN_COS", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_OMEGA_RESULTANT_LENGTH", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_TAU_DEG_MEAN", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_TAU_DEG_STD_POP", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_N_CA_LENGTH_MEAN", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_N_CA_LENGTH_STD_POP", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_CA_C_LENGTH_MEAN", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_CA_C_LENGTH_STD_POP", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_PEPTIDE_CN_LENGTH_MEAN", "required":
+    true}, {"type": "double", "name": "LIGAND_BACKBONE_PEPTIDE_CN_LENGTH_STD_POP",
+    "required": true}, {"type": "double", "name": "LIGAND_BACKBONE_PHI_CIRCULAR_MEAN_DEG",
+    "required": true}, {"type": "double", "name": "LIGAND_BACKBONE_PHI_CIRCULAR_VARIANCE",
+    "required": true}, {"type": "double", "name": "LIGAND_BACKBONE_PSI_CIRCULAR_MEAN_DEG",
+    "required": true}, {"type": "double", "name": "LIGAND_BACKBONE_PSI_CIRCULAR_VARIANCE",
+    "required": true}, {"type": "double", "name": "LIGAND_BACKBONE_OMEGA_CIRCULAR_MEAN_DEG",
+    "required": true}, {"type": "double", "name": "LIGAND_BACKBONE_OMEGA_CIRCULAR_VARIANCE",
+    "required": true}, {"type": "double", "name": "RECEPTOR_N_SELECTED", "required":
+    true}, {"type": "double", "name": "RECEPTOR_CHEM_N_SELECTED", "required": true},
+    {"type": "double", "name": "RECEPTOR_CHEM_N_SUPPORTED", "required": true}, {"type":
+    "double", "name": "RECEPTOR_CHEM_MEAN_KD_HYDROPATHY", "required": true}, {"type":
+    "double", "name": "RECEPTOR_CHEM_AA_ENTROPY_BITS", "required": true}, {"type":
+    "double", "name": "RECEPTOR_CHEM_N_AA_A", "required": true}, {"type": "double",
+    "name": "RECEPTOR_CHEM_N_AA_C", "required": true}, {"type": "double", "name":
+    "RECEPTOR_CHEM_N_AA_D", "required": true}, {"type": "double", "name": "RECEPTOR_CHEM_N_AA_E",
+    "required": true}, {"type": "double", "name": "RECEPTOR_CHEM_N_AA_F", "required":
+    true}, {"type": "double", "name": "RECEPTOR_CHEM_N_AA_G", "required": true}, {"type":
+    "double", "name": "RECEPTOR_CHEM_N_AA_H", "required": true}, {"type": "double",
+    "name": "RECEPTOR_CHEM_N_AA_I", "required": true}, {"type": "double", "name":
+    "RECEPTOR_CHEM_N_AA_K", "required": true}, {"type": "double", "name": "RECEPTOR_CHEM_N_AA_L",
+    "required": true}, {"type": "double", "name": "RECEPTOR_CHEM_N_AA_M", "required":
+    true}, {"type": "double", "name": "RECEPTOR_CHEM_N_AA_N", "required": true}, {"type":
+    "double", "name": "RECEPTOR_CHEM_N_AA_P", "required": true}, {"type": "double",
+    "name": "RECEPTOR_CHEM_N_AA_Q", "required": true}, {"type": "double", "name":
+    "RECEPTOR_CHEM_N_AA_R", "required": true}, {"type": "double", "name": "RECEPTOR_CHEM_N_AA_S",
+    "required": true}, {"type": "double", "name": "RECEPTOR_CHEM_N_AA_T", "required":
+    true}, {"type": "double", "name": "RECEPTOR_CHEM_N_AA_V", "required": true}, {"type":
+    "double", "name": "RECEPTOR_CHEM_N_AA_W", "required": true}, {"type": "double",
+    "name": "RECEPTOR_CHEM_N_AA_Y", "required": true}, {"type": "double", "name":
+    "RECEPTOR_CHEM_N_NONPOLAR", "required": true}, {"type": "double", "name": "RECEPTOR_CHEM_N_POLAR_UNCHARGED",
+    "required": true}, {"type": "double", "name": "RECEPTOR_CHEM_N_ACIDIC", "required":
+    true}, {"type": "double", "name": "RECEPTOR_CHEM_N_BASIC", "required": true},
+    {"type": "double", "name": "RECEPTOR_CHEM_N_AROMATIC_RING", "required": true},
+    {"type": "double", "name": "RECEPTOR_CHEM_N_SULFUR_CONTAINING", "required": true},
+    {"type": "double", "name": "RECEPTOR_CHEM_N_ALIPHATIC_AVIL", "required": true},
+    {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_AA_A", "required": true}, {"type":
+    "double", "name": "RECEPTOR_CHEM_FRACTION_AA_C", "required": true}, {"type": "double",
+    "name": "RECEPTOR_CHEM_FRACTION_AA_D", "required": true}, {"type": "double", "name":
+    "RECEPTOR_CHEM_FRACTION_AA_E", "required": true}, {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_AA_F",
+    "required": true}, {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_AA_G", "required":
+    true}, {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_AA_H", "required": true},
+    {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_AA_I", "required": true}, {"type":
+    "double", "name": "RECEPTOR_CHEM_FRACTION_AA_K", "required": true}, {"type": "double",
+    "name": "RECEPTOR_CHEM_FRACTION_AA_L", "required": true}, {"type": "double", "name":
+    "RECEPTOR_CHEM_FRACTION_AA_M", "required": true}, {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_AA_N",
+    "required": true}, {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_AA_P", "required":
+    true}, {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_AA_Q", "required": true},
+    {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_AA_R", "required": true}, {"type":
+    "double", "name": "RECEPTOR_CHEM_FRACTION_AA_S", "required": true}, {"type": "double",
+    "name": "RECEPTOR_CHEM_FRACTION_AA_T", "required": true}, {"type": "double", "name":
+    "RECEPTOR_CHEM_FRACTION_AA_V", "required": true}, {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_AA_W",
+    "required": true}, {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_AA_Y", "required":
+    true}, {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_NONPOLAR", "required":
+    true}, {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_POLAR_UNCHARGED", "required":
+    true}, {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_ACIDIC", "required":
+    true}, {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_BASIC", "required":
+    true}, {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_AROMATIC_RING", "required":
+    true}, {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_SULFUR_CONTAINING",
+    "required": true}, {"type": "double", "name": "RECEPTOR_CHEM_FRACTION_ALIPHATIC_AVIL",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_PHI_MEAN_SIN",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_PHI_MEAN_COS",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_PHI_RESULTANT_LENGTH",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_PSI_MEAN_SIN",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_PSI_MEAN_COS",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_PSI_RESULTANT_LENGTH",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_OMEGA_MEAN_SIN",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_OMEGA_MEAN_COS",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_OMEGA_RESULTANT_LENGTH",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_TAU_DEG_MEAN",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_TAU_DEG_STD_POP",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_N_CA_LENGTH_MEAN",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_N_CA_LENGTH_STD_POP",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_CA_C_LENGTH_MEAN",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_CA_C_LENGTH_STD_POP",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_PEPTIDE_CN_LENGTH_MEAN",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_PEPTIDE_CN_LENGTH_STD_POP",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_PHI_CIRCULAR_MEAN_DEG",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_PHI_CIRCULAR_VARIANCE",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_PSI_CIRCULAR_MEAN_DEG",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_PSI_CIRCULAR_VARIANCE",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_OMEGA_CIRCULAR_MEAN_DEG",
+    "required": true}, {"type": "double", "name": "RECEPTOR_BACKBONE_OMEGA_CIRCULAR_VARIANCE",
+    "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1]}}]'
+  params: null
+utc_time_created: '2026-11-28 02:14:24.954336'

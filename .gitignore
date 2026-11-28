@@ -35,3 +35,6 @@ dbt/dbt_packages/
 .pytest_cache/
 .ruff_cache/
 .vscode/
+
+# Fixed regression-test sample (no PDB files or identifiers).
+!/tests/fixtures/historical_test.parquet
