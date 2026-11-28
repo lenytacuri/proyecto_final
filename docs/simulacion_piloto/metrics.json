@@ -1,0 +1,9 @@
+{
+  "rows": 20,
+  "selected": 4,
+  "hits": 3,
+  "precision": 0.75,
+  "positives": 13,
+  "rmse": 1.7373231218433793,
+  "random_expected_hits": 2.6
+}

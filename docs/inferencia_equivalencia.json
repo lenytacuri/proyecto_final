@@ -1,0 +1,16 @@
+{
+  "pdb_id": "1A22",
+  "observation_id": "2ddb2ef5ba9bf2af696563091c244f12f8da54c41a8cf1e800fd4d46707926d0",
+  "sha": "a78cdb8dcbad53d0a035a8ed7307a58375b39478510a879a973c7ab39f081420",
+  "ligand": [
+    "A"
+  ],
+  "receptor": [
+    "B"
+  ],
+  "predictors": 173,
+  "nulls": 0,
+  "mismatches": {},
+  "atol": 1.1e-08,
+  "rtol": 1e-09
+}

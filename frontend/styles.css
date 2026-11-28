@@ -1,0 +1,35 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #142e31; background: #eef4f2; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 46rem); margin: clamp(2rem, 8vw, 6rem) auto; }
+header { margin-bottom: 2rem; }
+h1 { font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: -.045em; line-height: 1; margin: .5rem 0 1rem; }
+p { line-height: 1.55; }
+.label { text-transform: uppercase; letter-spacing: .13em; font-size: .76rem; font-weight: 750; color: #21645c; margin: 0; }
+.card { background: white; border: 1px solid #ccded9; border-radius: 1rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1rem; }
+.row { display: flex; flex-wrap: wrap; gap: .7rem; }
+.selections > div { flex: 1 1 13rem; }
+label { display: block; font-weight: 650; margin-bottom: .4rem; }
+input, select, button { font: inherit; min-height: 2.8rem; border-radius: .45rem; padding: .5rem .8rem; }
+input, select { border: 1px solid #809c96; background: white; color: inherit; }
+input { width: 8rem; text-transform: uppercase; }
+select { width: 100%; }
+button { border: 0; background: #155a50; color: white; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .55; cursor: wait; }
+:focus-visible { outline: 3px solid #087e70; outline-offset: 3px; }
+.note { font-size: .88rem; color: #47635e; overflow-wrap: anywhere; }
+#status:empty { display: none; }
+#status[data-error="true"] { color: #962d25; }
+.result { border-left: .35rem solid #168071; }
+.score { margin: 0; font-size: 3rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+#batch-file, #batch-id { width: min(100%, 24rem); text-transform: none; }
+#batch-upload, #batch-lookup { margin-bottom: 1rem; }
+#batch-ranking li { padding: .35rem 0; }
+
+#batch-candidates { margin: 1.25rem 0; }
+.batch-table-wrap { overflow-x: auto; }
+.batch-table-wrap table { width: 100%; border-collapse: collapse; text-align: left; }
+.batch-table-wrap th, .batch-table-wrap td { padding: .65rem .55rem; border-bottom: 1px solid #ccded9; }
+.batch-table-wrap th { background: #eef4f2; white-space: nowrap; }
+.batch-table-wrap td:last-child { font-variant-numeric: tabular-nums; }
+#batch-ranking-details summary { cursor: pointer; }

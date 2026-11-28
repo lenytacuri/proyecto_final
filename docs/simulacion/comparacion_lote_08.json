@@ -1,0 +1,58 @@
+{
+  "champion_version": "1",
+  "champion_run_id": "72fe83523ad74823a97ba08087442c50",
+  "champion": {
+    "rmse": 1.4455101646889337,
+    "selected": 46,
+    "hits": 34,
+    "precision": 0.7391304347826086
+  },
+  "challenger": {
+    "rmse": 1.4441444252602902,
+    "selected": 46,
+    "hits": 36,
+    "precision": 0.782608695652174
+  },
+  "cv": [
+    {
+      "rmse": 1.5618307337601103,
+      "selected": 156,
+      "hits": 138,
+      "precision": 0.8846153846153846
+    },
+    {
+      "rmse": 1.8442671207500192,
+      "selected": 156,
+      "hits": 129,
+      "precision": 0.8269230769230769
+    },
+    {
+      "rmse": 1.5615613476180679,
+      "selected": 156,
+      "hits": 129,
+      "precision": 0.8269230769230769
+    },
+    {
+      "rmse": 1.5289256837604417,
+      "selected": 156,
+      "hits": 140,
+      "precision": 0.8974358974358975
+    },
+    {
+      "rmse": 1.596462893318233,
+      "selected": 156,
+      "hits": 137,
+      "precision": 0.8782051282051282
+    }
+  ],
+  "margin": 0.033493206352854216,
+  "gain": 0.0434782608695653,
+  "recommend": true,
+  "train_rows": 4213,
+  "comparison_rows": 234,
+  "comparison": "retrospectiva",
+  "approval": "pending",
+  "challenger_version": "3",
+  "challenger_run_id": "ff1768f4783b45d0a63aed05fbb6472e",
+  "batch_id": "282188d7-bb0c-4595-b0cc-f9700c7b7a7e"
+}

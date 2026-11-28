@@ -1,0 +1,15 @@
+{
+  "prepare": {
+    "id": "5dKBDZTLVh9l9iYKZXEBfb",
+    "state": "SUCCESS"
+  },
+  "score": {
+    "id": "2tgGjKCmU8M35Hzrnp5tMY",
+    "state": "SUCCESS"
+  },
+  "evaluate": {
+    "id": "6eVKYYk72YLqmrGJUGJtWN",
+    "state": "SUCCESS"
+  },
+  "simulation_id": "kestra-20261127T162808Z"
+}

@@ -1,0 +1,24 @@
+{
+  "lote": {
+    "batch_id": "0ac94edb-6370-4b8a-9075-95e7c770c8f3",
+    "status": "queued",
+    "kestra_execution_id": "21RgZvEJgtMPfUtwaQ6GzQ"
+  },
+  "evaluacion": {
+    "batch_id": "0ac94edb-6370-4b8a-9075-95e7c770c8f3",
+    "kestra_execution_id": "7U5e6QlCSbJ0cWV4KLmqyS"
+  },
+  "etiquetas_sinteticas": true,
+  "metrics": {
+    "alert": true,
+    "assessed": 5,
+    "hits": 0,
+    "labels_received": 5,
+    "positives": 0,
+    "precision": 0,
+    "random_expected_hits": 0,
+    "rmse": 2.1332612019330215,
+    "rmse_limit": 1.8009,
+    "selected": 1
+  }
+}

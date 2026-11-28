@@ -1,0 +1,6 @@
+pdb_id,ligand_chains,receptor_chains
+1A22,A,B
+1A22,B,A
+9KVB,A,C
+9KVB,C,A
+9KVO,A,B

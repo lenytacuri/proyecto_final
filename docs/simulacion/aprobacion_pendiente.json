@@ -1,0 +1,11 @@
+{
+  "execution_id": "4jPdPwkeaY5lrkGxCKhKKD",
+  "state": "PAUSED",
+  "batch_id": "282188d7-bb0c-4595-b0cc-f9700c7b7a7e",
+  "model_served": {
+    "nombre": "protein-affinity-modelo",
+    "alias": "champion",
+    "version": "1",
+    "run_id": "72fe83523ad74823a97ba08087442c50"
+  }
+}

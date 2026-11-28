@@ -1,0 +1,30 @@
+{
+  "batch_id": "282188d7-bb0c-4595-b0cc-f9700c7b7a7e",
+  "execution_id": "2RhgGnyiiYpWOsUwaJdvR2",
+  "state": "SUCCESS",
+  "pause_verified": true,
+  "approval_reason": "Rollback autorizado por Leny Tacuri en el chat para verificar el regreso de SVR v3 a SVR v1 sin reconstruir la API.",
+  "api_before": {
+    "nombre": "protein-affinity-modelo",
+    "alias": "champion",
+    "version": "3",
+    "run_id": "ff1768f4783b45d0a63aed05fbb6472e"
+  },
+  "api_after": {
+    "nombre": "protein-affinity-modelo",
+    "alias": "champion",
+    "version": "1",
+    "run_id": "72fe83523ad74823a97ba08087442c50"
+  },
+  "decision_receipt": {
+    "batch_id": "282188d7-bb0c-4595-b0cc-f9700c7b7a7e",
+    "execution_id": "2RhgGnyiiYpWOsUwaJdvR2",
+    "operation": "rollback",
+    "approved": true,
+    "previous": "3",
+    "target": "1",
+    "champion": "1",
+    "run_id": "72fe83523ad74823a97ba08087442c50",
+    "decided_at": "2026-11-28T01:52:21.628319+00:00"
+  }
+}

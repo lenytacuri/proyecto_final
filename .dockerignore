@@ -15,3 +15,17 @@
 !Dockerfile.spark
 !spark/
 !spark/requirements.txt
+
+!api/
+!api/Dockerfile
+!api/main.py
+!api/requirements.txt
+!dbt/macros/
+!dbt/macros/amino_acid_properties.sql
+!docs/
+!docs/contrato_modelo.json
+**/__pycache__/
+
+!api/prediction_store.py
+
+!api/batches.py

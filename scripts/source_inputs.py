@@ -5,7 +5,6 @@ import re
 from datetime import date, datetime
 from pathlib import Path
 
-from openpyxl import load_workbook
 
 
 def sha256_file(path):
@@ -37,6 +36,8 @@ def read_source(path, mode):
     digest = sha256_file(path)
     records, ids = [], set()
     if mode == 'excel':
+        from openpyxl import load_workbook
+
         book = load_workbook(path, read_only=True, data_only=True)
         try:
             sheet = book.worksheets[0]

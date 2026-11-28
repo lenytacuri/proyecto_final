@@ -1,6 +1,35 @@
 # Ingesta, dbt, calculo estructural y Spark local para la OBT.
 name: protein-affinity-pset2
 services:
+  dashboard:
+    profiles: [inference]
+    build: ./dashboard
+    ports:
+      - "127.0.0.1:${PPA_DASHBOARD_PORT:-8501}:8501"
+    volumes:
+      - ./docs:/evidence:ro
+  frontend:
+    profiles: [inference]
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:${PPA_FRONTEND_PORT:-8080}:80"
+  api:
+    profiles: [inference]
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    env_file: ${PPA_API_ENV_FILE:-.env}
+    environment:
+      KESTRA_URL: ${PPA_BATCH_KESTRA_URL:-http://kestra:8080}
+      PPA_FORCE_FALLBACK: ${PPA_FORCE_FALLBACK:-false}
+      MLFLOW_TRACKING_URI: ${PPA_MLFLOW_TRACKING_URI:-http://host.docker.internal:5051}
+    ports:
+      - "127.0.0.1:${PPA_API_PORT:-8000}:8000"
+    volumes:
+      - ./data/inference-cache:/cache
+      - ${PPA_API_SECRETS_DIR:-./.secrets}:/workspace/.secrets:ro
   audit:
     profiles: [audit]
     build: .
@@ -100,12 +129,14 @@ services:
     command: server standalone
     stop_grace_period: 6m
     ports:
-      - '127.0.0.1:8080:8080'
+      - '127.0.0.1:${PPA_KESTRA_PORT:-8082}:8080'
     volumes:
       - kestra-storage:/app/storage
       - /var/run/docker.sock:/var/run/docker.sock
       - /tmp/ppa-kestra-wd:/tmp/ppa-kestra-wd
     environment:
+      ENV_SNOWFLAKE_ENV_FILE: ${PPA_KESTRA_ENV_FILE:-${PPA_PROJECT_DIR}/.env}
+      ENV_SNOWFLAKE_SECRETS_DIR: ${PPA_KESTRA_SECRETS_DIR:-${PPA_PROJECT_DIR}/.secrets}
       ENV_PROJECT_DIR: ${PPA_PROJECT_DIR:?Configura la ruta absoluta del proyecto en .env}
       KESTRA_CONFIGURATION: |
         datasources:
@@ -139,7 +170,7 @@ services:
                   volume-enabled: true
           variables:
             env-vars-prefix: ENV_
-          url: http://localhost:8080/
+          url: http://localhost:${PPA_KESTRA_PORT:-8082}/
     depends_on:
       postgres:
         condition: service_healthy

@@ -1,0 +1,27 @@
+id: produccion_lotes
+namespace: protein.affinity
+description: Simulación retrospectiva con una fase separada para la llegada de etiquetas.
+inputs:
+  - id: phase
+    type: SELECT
+    values: [prepare, score, evaluate]
+  - id: simulation_id
+    type: STRING
+    validator: '^[A-Za-z0-9_-]{1,64}$'
+tasks:
+  - id: run
+    type: io.kestra.plugin.scripts.shell.Commands
+    containerImage: protein-affinity-api:local
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      pullPolicy: NEVER
+      volumes:
+        - "{{ envs.project_dir }}:/workspace"
+        - "{{ envs.project_dir }}/../pset_3/data/modelado/20261118T044158953530Z:/snapshot:ro"
+        - "{{ envs.snowflake_env_file }}:/config/snowflake.env:ro"
+        - "{{ envs.snowflake_secrets_dir }}:/config/secrets:ro"
+    env:
+      SNOWFLAKE_PRIVATE_KEY_FILE: /config/secrets/snowflake_key.p8
+      MLFLOW_TRACKING_URI: http://host.docker.internal:5051
+    commands:
+      - python -c 'from dotenv import load_dotenv; from runpy import run_path; load_dotenv("/config/snowflake.env"); run_path("/workspace/simulacion/ocho_lotes.py", run_name="__main__")'  {{ inputs.phase }} /snapshot /workspace/data/simulacion/{{ inputs.simulation_id }}

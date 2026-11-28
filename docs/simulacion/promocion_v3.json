@@ -1,0 +1,10 @@
+{
+  "execution_id": "5pBz5EKI8Tq5KcFZIFac9m",
+  "estado_kestra": "SUCCESS",
+  "batch_id": "282188d7-bb0c-4595-b0cc-f9700c7b7a7e",
+  "approved": true,
+  "champion_anterior": "1",
+  "champion_verificado_en_api": "3",
+  "run_id": "ff1768f4783b45d0a63aed05fbb6472e",
+  "decided_at_utc": "2026-11-28T01:49:54.003745+00:00"
+}

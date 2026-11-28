@@ -1,0 +1,3 @@
+lote,batch_id,tipo,metrica,valor,umbral,ventana,severidad,responsable,accion
+8,282188d7-bb0c-4595-b0cc-f9700c7b7a7e,entrada,PSI distancia mínima,4.519848514604743,0.25,1 lote,revisión,equipo de datos,revisar entradas y cálculo de predictores
+8,282188d7-bb0c-4595-b0cc-f9700c7b7a7e,desempeño,RMSE,1.8339344414757894,1.8009,1 lote etiquetado,alta,equipo de modelado,evaluar reentrenamiento

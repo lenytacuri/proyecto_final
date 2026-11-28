@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Afinidad entre proteínas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="label">Explorador de complejos</p>
+    <h1>Afinidad entre proteínas</h1>
+    <p>Consulta una estructura del PDB, elige dos cadenas y estima su afinidad.</p>
+  </header>
+  <section class="card" aria-label="Consulta de estructura">
+    <form id="lookup">
+      <label for="pdb">Código PDB</label>
+      <div class="row">
+        <input id="pdb" name="pdb" placeholder="9KVO" required maxlength="4" pattern="[0-9][A-Za-z0-9]{3}" autocomplete="off">
+        <button type="submit">Buscar cadenas</button>
+      </div>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <form id="prediction" hidden>
+      <div class="row selections">
+        <div><label for="pair">Par de cadenas</label><select id="pair" required></select></div>
+        <div><label for="ligand">Cadena como ligando</label><select id="ligand" required></select></div>
+      </div>
+      <p class="note">Los pares provienen del primer modelo depositado. Confirma la interacción en el ensamblaje biológico.</p>
+      <button type="submit">Estimar afinidad</button>
+    </form>
+  </section>
+  <section id="result" class="card result" hidden aria-live="polite">
+    <p class="label">pKd estimado</p>
+    <p id="score" class="score"></p>
+    <p id="detail"></p>
+    <p id="decision"></p>
+    <p class="note" id="receipt"></p>
+  </section>
+  <section class="card" aria-labelledby="batch-title">
+    <h2 id="batch-title">Priorizar un lote</h2>
+    <p>Sube hasta 100 interacciones con las columnas <code>pdb_id</code>, <code>ligand_chains</code> y <code>receptor_chains</code>. Separa varias cadenas con punto y coma.</p>
+    <form id="batch-upload">
+      <label for="batch-file">Archivo CSV</label>
+      <input id="batch-file" type="file" accept=".csv,text/csv" required>
+      <label><input id="batch-drift" type="checkbox"> Simular deriva (+10 Å en distancia mínima)</label>
+      <button>Procesar lote</button>
+    </form>
+    <form id="batch-lookup">
+      <label for="batch-id">ID de lote</label>
+      <div class="row"><input id="batch-id" required maxlength="36"><button>Consultar</button></div>
+    </form>
+    <p id="batch-status" role="status"></p>
+    <p id="batch-criterion" class="note" hidden></p>
+    <p id="batch-model" class="note" hidden></p>
+    <section id="batch-candidates" hidden aria-labelledby="batch-candidates-title">
+      <h3 id="batch-candidates-title">Candidatos para ensayo in vitro</h3>
+      <p id="batch-no-candidates" hidden>Este lote no tiene candidatos priorizados.</p>
+      <div class="batch-table-wrap" id="batch-table-wrap">
+        <table>
+          <thead><tr><th scope="col">PDB</th><th scope="col">Ligando</th><th scope="col">Receptor</th><th scope="col">pKd estimado</th></tr></thead>
+          <tbody id="batch-candidates-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    <details id="batch-ranking-details" hidden>
+      <summary>Ver ranking completo y filas en revisión</summary>
+      <ol id="batch-ranking"></ol>
+    </details>
+  </section>
+  <section class="card" aria-labelledby="evaluation-title">
+    <h2 id="evaluation-title">Evaluar el modelo</h2>
+    <p id="label-context">Cuando esté listo el ranking, podrás cargar los pKd experimentales del lote para que Kestra evalúe el modelo.</p>
+    <form id="label-upload" hidden>
+      <label for="label-file">CSV de pKd experimentales</label>
+      <input id="label-file" type="file" accept=".csv,text/csv" required>
+      <button>Subir etiquetas y evaluar</button>
+    </form>
+    <p id="label-status" role="status"></p>
+  </section>
+</main>
+</body>
+</html>

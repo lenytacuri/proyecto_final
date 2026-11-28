@@ -1,0 +1,43 @@
+id: aprobacion_modelo
+namespace: protein.affinity
+description: Aprobación humana y rollback del champion de MLflow.
+concurrency:
+  limit: 1
+  behavior: QUEUE
+inputs:
+  - id: batch_id
+    type: STRING
+    validator: '^[a-f0-9-]{36}$'
+  - id: operation
+    type: SELECT
+    values: [promote, rollback]
+    defaults: promote
+tasks:
+  - id: aprobacion
+    type: io.kestra.plugin.core.flow.Pause
+    onResume:
+      - id: approved
+        type: SELECT
+        values: ["true", "false"]
+        required: true
+        description: Elige true para aprobar el cambio o false para rechazarlo.
+      - id: reason
+        type: STRING
+        required: true
+        description: Motivo de la decisión. Queda registrado en las salidas de Kestra.
+  - id: apply_decision
+    type: io.kestra.plugin.scripts.shell.Commands
+    containerImage: protein-affinity-api:local
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      pullPolicy: NEVER
+      volumes:
+        - "{{ envs.project_dir }}:/workspace"
+        - "{{ envs.snowflake_env_file }}:/config/snowflake.env:ro"
+        - "{{ envs.snowflake_secrets_dir }}:/config/secrets:ro"
+    env:
+      PYTHONPATH: /workspace:/workspace/scripts:/workspace/simulacion
+      SNOWFLAKE_PRIVATE_KEY_FILE: /config/secrets/snowflake_key.p8
+      MLFLOW_TRACKING_URI: http://host.docker.internal:5051
+    commands:
+      - python -c 'from dotenv import load_dotenv; from runpy import run_path; load_dotenv("/config/snowflake.env"); run_path("/workspace/simulacion/decidir_modelo.py", run_name="__main__")' {{ inputs.batch_id }} {{ execution.id }} {{ inputs.operation }} "{% if outputs.aprobacion is defined and outputs.aprobacion.onResume is defined and outputs.aprobacion.onResume.approved is defined %}{{ outputs.aprobacion.onResume.approved }}{% else %}missing{% endif %}"
