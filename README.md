@@ -6,6 +6,69 @@ Integración de los PSets 1 a 4 de Ciencia de Datos.
 - [PSet 2](https://github.com/lenytacuri/protein-affinity-pipeline)
 - [PSet 3](https://github.com/lenytacuri/protein-affinity-pset3)
 
+## Reproducir desde este repositorio
+
+### Revisar la evidencia
+
+Desde un clon de este repositorio, abre los cinco CSV de `docs/` o levanta el
+tablero con Docker. Esta ruta funciona con los resultados de la entrega.
+
+```sh
+docker build -t protein-affinity-dashboard ./dashboard
+docker run --rm -p 127.0.0.1:8501:8501 -v "$PWD/docs:/evidence:ro" protein-affinity-dashboard
+```
+
+En `http://localhost:8501` deben aparecer los ocho lotes, las alertas y la
+comparación de modelos. La sección de pruebas explica cómo reproducir el RMSE
+histórico sin una cuenta de Snowflake.
+
+### Repetir la demo desde un clon limpio
+
+1. Instala Docker Compose, Python 3.10 o superior y OpenSSL. Ejecuta
+   `python3 scripts/project.py setup --account ORGANIZACION-CUENTA`. Esto crea
+   `.env`, una clave privada local y el SQL con la clave pública del servicio.
+2. En tu cuenta de Snowflake aplica `sql/01_bootstrap.sql` y el archivo generado
+   `sql/02_service_user.local.sql`. Después crea la tabla de predicciones con
+   `sql/pset4_predicciones.sql`, usando el rol `PPA_PIPELINE`, la base
+   `PROTEIN_AFFINITY` y el warehouse `PPA_WH`. Si tu administrador ejecuta
+   este último SQL con otro rol, debe conceder al rol del pipeline permisos
+   de lectura y escritura sobre la tabla.
+3. Ejecuta `python3 scripts/project.py demo`. Compose levanta la interfaz,
+   FastAPI, MLflow, Kestra, Postgres y el tablero. El script registra el SVR
+   versionado como champion si el registro está vacío, y publica los tres
+   flujos de la demo en Kestra.
+4. Abre `http://localhost:8000/modelo` y comprueba que el alias `champion`
+   resuelve a la versión inicial. En `http://localhost:8080`, sube cada
+   `lote_NN.csv` de `docs/simulacion/csv_web/`. Cuando salga el ranking,
+   sube su `etiquetas_NN.csv` de `docs/simulacion/etiquetas_web/`. En el
+   lote 8 activa la simulación de deriva antes de procesarlo. Kestra queda en
+   `http://localhost:8082` y MLflow en `http://localhost:5052`. Los IDs
+   de ejecución y runs del nuevo entorno serán distintos a los de la entrega.
+   En la comparación retrospectiva fija, la referencia obtuvo 34 de 46
+   aciertos y el candidato reentrenado, 36 de 46.
+
+El snapshot de `snapshot/` contiene la tabla de modelado y su partición histórica,
+con los metadatos que necesita la simulación. Los flujos usan ese snapshot y el
+MLflow local de Compose. Snowflake sigue siendo el almacén externo de la demo.
+
+### Reconstruir Gold y la OBT
+
+Con Snowflake configurado como arriba, ejecuta:
+
+```sh
+python3 scripts/project.py build
+python3 scripts/project.py start
+python3 scripts/project.py check
+python3 scripts/project.py run --mode reference
+```
+
+El último comando publica y ejecuta el flujo de ingesta de referencia de Kestra.
+Descarga el Excel de Zenodo y las estructuras que requiere el pipeline. Al
+terminar, revisa la ejecución en Kestra y las tablas Gold y Analytics en
+Snowflake. Con un Excel curado nuevo, usa `--mode curated --input` con la
+ruta de ese archivo dentro del proyecto. Reconstruir la OBT y repetir una
+corrida sobre el snapshot histórico son dos recorridos reproducibles del proyecto.
+
 ## Validar la lectura directa de Gold
 
 Configura `.env` a partir de `.env.example`, con la cuenta, rol y warehouse
@@ -49,12 +112,8 @@ probar el menú y su afinidad experimental quedan por verificar.
 
 ## API local de inferencia
 
-Con el servidor de MLflow del PSet 3 activo, ejecuta
-`docker compose --profile inference up -d --build api` desde esta carpeta
-con el `.env` del proyecto final configurado. En Docker Desktop, la API
-usa `http://host.docker.internal:5051` para MLflow. Puedes sustituir esa
-dirección con `PPA_MLFLOW_TRACKING_URI`. La documentación interactiva está
-en `http://localhost:8000/docs`.
+Con la demo activa, la API usa el servicio local `http://mlflow:5000`.
+La documentación interactiva está en `http://localhost:8000/docs`.
 
 - `GET /salud` comprueba que carga el modelo y `GET /modelo` muestra su versión y run.
 - `GET /pdb/9KVO/cadenas` devuelve los pares de cadenas detectados.
@@ -79,15 +138,13 @@ Para volver al champion, cambia el valor a `false` y recrea el servicio.
 
 Con MLflow activo y la configuración de Snowflake lista, ejecuta
 `docker compose --profile inference up -d --build frontend` y abre
-`http://localhost:8080`. Compose levanta la interfaz y la API. Puedes
-reutilizar la configuración del PSet 2 mediante `PPA_API_ENV_FILE` y
-`PPA_API_SECRETS_DIR`. El navegador usa las rutas `/api/` del mismo origen.
+`http://localhost:8080`. Compose levanta la interfaz y la API. El navegador usa las rutas `/api/` del mismo origen.
 Para una demostración, ingresa `1A22`, elige A–B y selecciona A como ligando.
 
 ## Simulación piloto
 
-`simulacion/lote.py` se ejecuta en el contenedor de entrenamiento del PSet 3
-con las fases `prepare`, `score` y `evaluate`. Pasa en cada llamada la ruta
+`simulacion/lote.py` se puede ejecutar en la imagen de la API con el
+repositorio montado y el snapshot local. Usa las fases `prepare`, `score` y `evaluate`. Pasa en cada llamada la ruta
 al snapshot de modelado y la misma carpeta de salida nueva. El piloto usa
 los primeros 20 casos del test histórico en el orden del snapshot. Conserva
 sus cadenas originales y reutiliza sus predictores. Guarda el ranking del
@@ -98,7 +155,7 @@ champion antes de leer las etiquetas. [Evidencia](docs/simulacion_piloto/).
 Importa `kestra/produccion_lotes.yml` y ejecuta `prepare`, `score` y
 `evaluate` en ese orden con el mismo identificador nuevo. El runner usa
 la imagen local `protein-affinity-api:local`, la configuración `.env` y la
-clave de Snowflake de esta carpeta, y el snapshot preparado del PSet 3.
+clave de Snowflake de esta carpeta, y el snapshot versionado en este repositorio.
 El orden de los lotes es determinista por hash de la observación. Los lotes
 son períodos simulados y no representan fechas reales de un laboratorio.
 
@@ -215,6 +272,16 @@ request. Las pruebas cubren la respuesta HTTP, el rechazo de entradas inválidas
 el respaldo y la priorización por lotes. Para aislar el contrato HTTP se
 simulan RCSB, la extracción estructural y la escritura en Snowflake.
 
+Para repetir los experimentos con el snapshot versionado, monta el proyecto
+en la imagen de la API. Por ejemplo, con la demo activa:
+
+```sh
+docker compose run --rm --no-deps -v "$PWD:/project" api python /project/experimentos/grid_xgboost.py
+```
+
+Las corridas se registran en el MLflow de Compose. El GridSearch de XGBoost
+produce el resultado que usa la comparación de predictores redundantes.
+
 La prueba de regresión carga el SVR v1 guardado en formato MLflow y reproduce
 el RMSE histórico de 1,5846640384508475 sobre las 777 filas de prueba del PSet 3.
 La muestra fija contiene los predictores y el pKd. La tolerancia absoluta de
@@ -238,6 +305,7 @@ se puede descargar y arrancar esa versión con Compose:
 
 ```sh
 export PPA_API_IMAGE=ghcr.io/propietario/repositorio/api:sha-del-commit
+docker compose build mlflow
 docker compose pull api
 docker compose up -d --no-build api
 ```

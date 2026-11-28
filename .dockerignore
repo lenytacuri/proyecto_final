@@ -29,3 +29,5 @@
 !api/prediction_store.py
 
 !api/batches.py
+
+!Dockerfile.mlflow

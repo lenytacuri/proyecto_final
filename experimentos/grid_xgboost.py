@@ -1,14 +1,15 @@
-"""Run from the PSet 3 training container with its prepared snapshot."""
+"""Run from proyecto_final with the versioned training snapshot."""
 from pathlib import Path
 import sys, json, hashlib, os
 import pandas as pd
-ROOT = Path.cwd() if (Path.cwd() / "src").exists() else Path.cwd().parent
-sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[1]
+TRAINING = ROOT / "entrenamiento"
+sys.path.insert(0, str(TRAINING))
 from src.pipeline import construir_pipeline
 from src.splitting import folds_por_grupos
-config = json.loads((ROOT / "configs/pipelines.json").read_text())
-snapshot = Path(json.loads((ROOT / "configs/dataset.local.json").read_text())["snapshot"]).name
-carpeta = ROOT / "data/modelado" / snapshot
+config = json.loads((TRAINING / "configs/pipelines.json").read_text())
+snapshot = "20261118T044158953530Z"
+carpeta = ROOT / "snapshot"
 manifest = json.loads((carpeta / "manifest.json").read_text())
 split_manifest = json.loads((carpeta / "split/manifest.json").read_text())
 for archivo, esperado in [(carpeta / "datos_modelado.parquet", split_manifest["source_sha256"]),
@@ -42,7 +43,7 @@ grids = {nombre: [
 assert len(ParameterGrid(grids[nombre])) == 36
 N_JOBS = min(8, cpu_count())
 folds = folds_por_grupos(grupos_train, solo_train, n_splits=config["cv_folds"])
-base = ROOT / "reports/baseline" / snapshot
+base = TRAINING / "baseline"
 contexto_baseline = json.loads((base / "contexto.json").read_text())
 assert contexto_baseline["protocol"] == "defaults_v2"
 assert contexto_baseline["source_sha256"] == split_manifest["source_sha256"]
@@ -55,7 +56,7 @@ for tr, va in folds:
     assert not solo_train.iloc[va].any()
 baseline = pd.read_csv(base / "comparacion.csv", index_col="modelo")
 
-previo = pd.read_csv(ROOT / "reports/tuning" / snapshot / "comparacion_tuning.csv", index_col="modelo").loc[nombre]
+previo = pd.read_csv(TRAINING / "baseline/tuning_pset3.csv", index_col="modelo").loc[nombre]
 baseline.loc[nombre, "rmse_mean"] = previo["rmse_cv"]
 baseline.loc[nombre, "rmse_std"] = previo["rmse_cv_std"]
 contexto = {
@@ -63,7 +64,7 @@ contexto = {
     **contexto_baseline,
     "protocol": "pset4_xgb_regularizacion_v1",
     "git_commit": os.getenv("TRAINING_SOURCE_COMMIT", "unknown"),
-    "experiments_code_sha256": hashlib.sha256((ROOT / "src/experimentos.py").read_bytes()).hexdigest(),
+    "experiments_code_sha256": hashlib.sha256((TRAINING / "src/experimentos.py").read_bytes()).hexdigest(),
     "grid": grids,
     "n_jobs": N_JOBS,
 }

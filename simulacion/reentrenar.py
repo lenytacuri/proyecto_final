@@ -47,7 +47,8 @@ def retrain(snapshot, batch_id=None):
     target = manifest["target"]
     client = mlflow.MlflowClient()
     champion = client.get_model_version_by_alias(NAME,"champion")
-    if champion.run_id != "72fe83523ad74823a97ba08087442c50":
+    reference_run = champion.tags.get("reference_run_id", champion.run_id)
+    if reference_run != "72fe83523ad74823a97ba08087442c50":
         raise ValueError("La referencia de alerta corresponde a SVR v1")
     model = mlflow.sklearn.load_model(f"models:/{NAME}/{champion.version}")
     x, y = train[features].astype(float), train[target]

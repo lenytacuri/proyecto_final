@@ -1,6 +1,21 @@
 # Ingesta, dbt, calculo estructural y Spark local para la OBT.
 name: protein-affinity-pset2
 services:
+  mlflow:
+    profiles: [inference]
+    build:
+      context: .
+      dockerfile: Dockerfile.mlflow
+    command: [--host, 0.0.0.0, --port, "5000", --backend-store-uri, sqlite:////mlflow/tracking.db, --artifacts-destination, /mlflow/artifacts]
+    ports:
+      - "127.0.0.1:${PPA_MLFLOW_PORT:-5052}:5000"
+    volumes:
+      - mlflow-data:/mlflow
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
   dashboard:
     profiles: [inference]
     build: ./dashboard
@@ -16,16 +31,23 @@ services:
     ports:
       - "127.0.0.1:${PPA_FRONTEND_PORT:-8080}:80"
   api:
-    image: ${PPA_API_IMAGE:-protein-affinity-demo-api:local}
+    image: ${PPA_API_IMAGE:-protein-affinity-api:local}
     profiles: [inference]
     build:
       context: .
       dockerfile: api/Dockerfile
     env_file: ${PPA_API_ENV_FILE:-.env}
+    depends_on:
+      mlflow:
+        condition: service_healthy
+      kestra:
+        condition: service_started
     environment:
+      KESTRA_USER: ${KESTRA_USER}
+      KESTRA_PASSWORD: ${KESTRA_PASSWORD}
       KESTRA_URL: ${PPA_BATCH_KESTRA_URL:-http://kestra:8080}
       PPA_FORCE_FALLBACK: ${PPA_FORCE_FALLBACK:-false}
-      MLFLOW_TRACKING_URI: ${PPA_MLFLOW_TRACKING_URI:-http://host.docker.internal:5051}
+      MLFLOW_TRACKING_URI: ${PPA_MLFLOW_TRACKING_URI:-http://mlflow:5000}
     ports:
       - "127.0.0.1:${PPA_API_PORT:-8000}:8000"
     volumes:
@@ -38,7 +60,7 @@ services:
     volumes:
       # La carpeta superior contiene tus estructuras; solo podemos leerla.
       - type: bind
-        source: ${PROTEIN_DATA_DIR:-..}
+        source: ${PROTEIN_DATA_DIR:-./data}
         target: /data
         read_only: true
       - type: bind
@@ -72,7 +94,7 @@ services:
     env_file: .env
     volumes:
       - .:/workspace
-      - ${PROTEIN_DATA_DIR:-..}:/data:ro
+      - ${PROTEIN_DATA_DIR:-./data}:/data:ro
   dbt:
     profiles: [jobs]
     build:
@@ -138,6 +160,9 @@ services:
     environment:
       ENV_SNOWFLAKE_ENV_FILE: ${PPA_KESTRA_ENV_FILE:-${PPA_PROJECT_DIR}/.env}
       ENV_SNOWFLAKE_SECRETS_DIR: ${PPA_KESTRA_SECRETS_DIR:-${PPA_PROJECT_DIR}/.secrets}
+      ENV_MLFLOW_TRACKING_URI: ${PPA_MLFLOW_TRACKING_URI:-http://mlflow:5000}
+      ENV_API_IMAGE: ${PPA_API_IMAGE:-protein-affinity-api:local}
+      ENV_DOCKER_NETWORK: ${COMPOSE_PROJECT_NAME}_default
       ENV_PROJECT_DIR: ${PPA_PROJECT_DIR:?Configura la ruta absoluta del proyecto en .env}
       KESTRA_CONFIGURATION: |
         datasources:
@@ -176,5 +201,6 @@ services:
       postgres:
         condition: service_healthy
 volumes:
+  mlflow-data:
   kestra-postgres:
   kestra-storage:

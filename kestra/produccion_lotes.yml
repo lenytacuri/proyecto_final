@@ -11,17 +11,18 @@ inputs:
 tasks:
   - id: run
     type: io.kestra.plugin.scripts.shell.Commands
-    containerImage: protein-affinity-api:local
+    containerImage: "{{ envs.api_image }}"
     taskRunner:
       type: io.kestra.plugin.scripts.runner.docker.Docker
       pullPolicy: NEVER
+      networkMode: "{{ envs.docker_network }}"
       volumes:
         - "{{ envs.project_dir }}:/workspace"
-        - "{{ envs.project_dir }}/../pset_3/data/modelado/20261118T044158953530Z:/snapshot:ro"
+        - "{{ envs.project_dir }}/snapshot:/snapshot:ro"
         - "{{ envs.snowflake_env_file }}:/config/snowflake.env:ro"
         - "{{ envs.snowflake_secrets_dir }}:/config/secrets:ro"
     env:
       SNOWFLAKE_PRIVATE_KEY_FILE: /config/secrets/snowflake_key.p8
-      MLFLOW_TRACKING_URI: http://host.docker.internal:5051
+      MLFLOW_TRACKING_URI: "{{ envs.mlflow_tracking_uri }}"
     commands:
       - python -c 'from dotenv import load_dotenv; from runpy import run_path; load_dotenv("/config/snowflake.env"); run_path("/workspace/simulacion/ocho_lotes.py", run_name="__main__")'  {{ inputs.phase }} /snapshot /workspace/data/simulacion/{{ inputs.simulation_id }}

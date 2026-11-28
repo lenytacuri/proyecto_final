@@ -5,11 +5,14 @@ import time
 from pathlib import Path
 from uuid import UUID
 
+import mlflow
 import pandas as pd
 
 from api.batches import read_batch
 from check_snowflake import connect
-from ocho_lotes import FEATURE, psi
+from ocho_lotes import FEATURE, NAME, psi
+
+REFERENCE_RUN = "72fe83523ad74823a97ba08087442c50"
 
 
 def monitor(batch_id, snapshot):
@@ -76,8 +79,16 @@ def evaluate(batch_id):
         positives = sum(labels[str(row["row"])] >= 7 for row in ranked)
         hits = sum(labels[str(row["row"])] >= 7 for row in selected)
         rmse = math.sqrt(sum((row["pkd"]-labels[str(row["row"])])**2 for row in ranked)/len(ranked)) if ranked else None
-        comparable = bool(ranked) and all(
-            row["run_id"] == "72fe83523ad74823a97ba08087442c50" for row in ranked)
+        identities = {(row["model_version"], row["run_id"]) for row in ranked}
+        comparable = False
+        if len(identities) == 1:
+            version, run_id = identities.pop()
+            if run_id == REFERENCE_RUN:
+                comparable = True
+            elif version and run_id:
+                record = mlflow.MlflowClient().get_model_version(NAME, version)
+                comparable = (record.run_id == run_id and
+                              record.tags.get("reference_run_id") == REFERENCE_RUN)
         limit = 1.6249 + 2 * 0.0880
         report = dict(rmse=rmse, assessed=len(ranked), labels_received=len(labels),
                       selected=len(selected), hits=hits, positives=positives,

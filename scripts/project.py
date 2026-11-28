@@ -42,7 +42,7 @@ def setup(account):
         raise FileExistsError('.env ya existe; se conserva. Editarlo si se necesita otra cuenta.')
     values = (ROOT / '.env.example').read_text()
     values = values.replace('organization-account', account)
-    values = values.replace('/ruta/absoluta/protein affinity/pset_2', str(ROOT))
+    values = values.replace('/ruta/absoluta/protein affinity/proyecto_final', str(ROOT))
     values = values.replace('REEMPLAZAR_con_clave_aleatoria_1', secrets.token_urlsafe(32))
     values = values.replace('REEMPLAZAR_con_otra_clave_aleatoria', secrets.token_urlsafe(32))
     fd = os.open(env, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
@@ -54,7 +54,7 @@ def setup(account):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['setup', 'build', 'start', 'check', 'run', 'template'])
+    parser.add_argument('action', choices=['setup', 'build', 'start', 'check', 'run', 'template', 'demo'])
     parser.add_argument('--account')
     parser.add_argument('--mode', choices=['reference', 'curated', 'replay'], default='reference')
     parser.add_argument('--input')
@@ -63,7 +63,16 @@ def main():
     args = parser.parse_args()
     if args.action == 'setup': setup(args.account); return
     if not (ROOT / '.env').exists(): raise FileNotFoundError('Ejecutar setup o configurar .env primero.')
-    if args.action == 'build':
+    if args.action == 'demo':
+        compose('up', '-d', '--build', '--wait', 'frontend', 'dashboard')
+        compose('run', '--rm', '--no-deps', '-v', f'{ROOT}:/project:ro',
+                'api', 'python', '/project/scripts/register_demo_model.py')
+        for flow in ('monitoreo_web', 'aprobacion_modelo', 'produccion_lotes'):
+            compose('run', '--rm', '--no-deps', '-v', f'{ROOT}:/project:ro',
+                    'api', 'python', '/project/scripts/kestra_flow.py',
+                    f'/project/kestra/{flow}.yml')
+        print('Interfaz: http://localhost:8080 | Tablero: http://localhost:8501')
+    elif args.action == 'build':
         compose('config', '--quiet')
         # geometry y spark dependen de imagenes locales; construir en este orden.
         compose('build', 'pipeline', 'dbt')

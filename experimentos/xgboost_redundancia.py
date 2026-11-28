@@ -1,14 +1,15 @@
-"""Run from the PSet 3 training container with its prepared snapshot."""
+"""Run from proyecto_final with the versioned training snapshot."""
 from pathlib import Path
 import sys, json, hashlib, os
 import pandas as pd
-ROOT = Path.cwd() if (Path.cwd() / "src").exists() else Path.cwd().parent
-sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[1]
+TRAINING = ROOT / "entrenamiento"
+sys.path.insert(0, str(TRAINING))
 from src.pipeline import construir_pipeline
 from src.splitting import folds_por_grupos
-config = json.loads((ROOT / "configs/pipelines.json").read_text())
-snapshot = Path(json.loads((ROOT / "configs/dataset.local.json").read_text())["snapshot"]).name
-carpeta = ROOT / "data/modelado" / snapshot
+config = json.loads((TRAINING / "configs/pipelines.json").read_text())
+snapshot = "20261118T044158953530Z"
+carpeta = ROOT / "snapshot"
 manifest = json.loads((carpeta / "manifest.json").read_text())
 split_manifest = json.loads((carpeta / "split/manifest.json").read_text())
 for archivo, esperado in [(carpeta / "datos_modelado.parquet", split_manifest["source_sha256"]),
@@ -26,7 +27,7 @@ solo_train = asignacion.loc[train.index, "ENTRENAMIENTO_OBLIGATORIO"]
 print("Entrenamiento:", X_train.shape, "| Test reservado, sin analizar")
 
 folds = folds_por_grupos(grupos_train, solo_train, n_splits=config["cv_folds"])
-base = ROOT / "reports/baseline" / snapshot
+base = TRAINING / "baseline"
 contexto_baseline = json.loads((base / "contexto.json").read_text())
 assert contexto_baseline["protocol"] == "defaults_v2"
 assert contexto_baseline["source_sha256"] == split_manifest["source_sha256"]
